@@ -7,9 +7,11 @@ Welcome to the Hands-On-Linux wiki!
 Alunos: Rafael Scalabrin e Pedro Sena
 
 **Passo 1** - Elaborar o esquema elétrico das conexões dos componentes do projeto.
+
 ![Esquemático do Hands On Linux](https://github.com/rafaelfacioni/Hands-On-Linux/blob/RS-Esp32/imagens/Hands_On_Linux_Esquematico.jpg)
 
 **Passo 2** - Montar o circuito na protoboard.
+
 ![Montagem do Circuito do Hands On Linux](https://github.com/rafaelfacioni/Hands-On-Linux/blob/RS-Esp32/imagens/Hands_On_Linux_Montagem_Do_Circuito.jpg)
 
 **Passo 3** - Garantir que o drive padrão cp210x esteja em execução. Para isso, foi utilizado o comando abaixo:
