@@ -19,11 +19,11 @@ Alunos: Rafael Scalabrin e Pedro Sena
 ```
 sudo modprobe cp210x
 ```
-**Passo 3** - Realizar o teste das entradas e saídas analógicas utilizando o código base. Nessa etapa, foi desenvolvido um código simples, apenas para testar as configurações das entradas e saídas analógicas do ESP. Aqui, foi encontrada um dificuldade onde as bibliotecas ativas no Arduino IDE do notebook do curso foram alteradas e a função "analogWrite()" não estava funcionando corretamente. Esse problema pode ser resolvido desinstalado as bibliotecas desnecessárias para o projeto ou reinstalando a IDE.
+**Passo 4** - Realizar o teste das entradas e saídas analógicas utilizando o código base. Nessa etapa, foi desenvolvido um código simples, apenas para testar as configurações das entradas e saídas analógicas do ESP. Aqui, foi encontrada um dificuldade onde as bibliotecas ativas no Arduino IDE do notebook do curso foram alteradas e a função "analogWrite()" não estava funcionando corretamente. Esse problema pode ser resolvido desinstalado as bibliotecas desnecessárias para o projeto ou reinstalando a IDE.
 
-**Passo 3** - Encontrar o valor máximo para a leitura do LDR. Solucionado o problema das bibliotecas da Arduino IDE, foi possível implementar um código para captar o valor máximo para a entrada analógica referente ao LDR. Para essa montagem, o valor foi de 195. Vale ressaltar que a resolução da entrada analógica foi configurada para 8 bits.
+**Passo 5** - Encontrar o valor máximo para a leitura do LDR. Solucionado o problema das bibliotecas da Arduino IDE, foi possível implementar um código para captar o valor máximo para a entrada analógica referente ao LDR. Para essa montagem, o valor foi de 195. Vale ressaltar que a resolução da entrada analógica foi configurada para 8 bits.
 
-**Passo 4** - Elaborar o firmware do ESP de acordo com as especificações da tarefa. Nesse passo, foi implementado o código do ESP32 a partir do exemplo fornecido. Ao final dessa tarefa, o firmware do ESP estava apto a receber os comandos "SET_LED", "GET_LED" e "GET_LDR", além de fornecer as respostas adequadas, conforme as condições apresentadas nas especificações da tarefa.
+**Passo 6** - Elaborar o firmware do ESP de acordo com as especificações da tarefa. Nesse passo, foi implementado o código do ESP32 a partir do exemplo fornecido. Ao final dessa tarefa, o firmware do ESP estava apto a receber os comandos "SET_LED", "GET_LED" e "GET_LDR", além de fornecer as respostas adequadas, conforme as condições apresentadas nas especificações da tarefa.
 
 ### Atividade 2 - Compilar e rodar o driver mínimo no notebook
 
@@ -35,4 +35,28 @@ Alunos: Igor Carvalho e Felipe Correa
 sudo rmmod cp210x
 ```
 **Passo 2** - Localizar o VENDOR_ID e PRODUCT_ID. Utilizamos o comando `lsusb` para descobrir o nome da esp32 quando conectada no notebook.
+
+Antes de conectar:  
+![2024-09-12_18-33](https://github.com/user-attachments/assets/6171ae0f-46a6-4a18-a2b5-db6b4aeb3d2d)
+
+Depois de conectar:  
+![2024-09-12_18-33_1](https://github.com/user-attachments/assets/a7d0b90e-242b-49c4-8874-a40d4cc38469)
+
+Usamos o comando `lsusb -v` para identificar o VENDOR_ID e o PRODUCT_ID
+
+![2024-09-12_18-34](https://github.com/user-attachments/assets/9af174ea-b6bb-4ee9-9f1e-b0f0756fa128)
+
+**Passo 3** - Substituir os valores das constantes VENDOR_ID e PRODUCT_ID pelos valors do **Passo 2**, substituir o `obj-m` por `probe.o` no Makefile e rodar o comando `make` para compilar o módulo.
+
+**Passo 4** - Instalar o módulo. Para instalar o módulo usamos o comando:
+
+```
+sudo insmod probe.ko
+```
+
+**Passo 5** - Verificar mensagens. Para verificar se o módulo foi instalado corretamente, usamos o comando `sudo dmesg` para verificar se a mensagem  "SmartLamp: Dispositivo conectado ...\n" foi impressa.
+
+![image](https://github.com/user-attachments/assets/4a9c9ee5-7114-420a-ba2c-b43c30dbac42)
+
+
 
