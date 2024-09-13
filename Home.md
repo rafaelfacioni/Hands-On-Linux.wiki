@@ -10,6 +10,8 @@ Alunos: Rafael Scalabrin e Pedro Sena
 
 ![Esquemático do Hands On Linux](https://github.com/rafaelfacioni/Hands-On-Linux/blob/RS-Esp32/imagens/Hands_On_Linux_Esquematico.jpg)
 
+![Esquemático do Hands On Linux](https://github.com/rafaelfacioni/Hands-On-Linux/blob/RS-Esp32/imagens/Hands_On_Linux_Esquematico.jpg)
+
 **Passo 2** - Montar o circuito na protoboard.
 
 ![Montagem do Circuito do Hands On Linux](https://github.com/rafaelfacioni/Hands-On-Linux/blob/RS-Esp32/imagens/Hands_On_Linux_Montagem_Do_Circuito.jpg)
