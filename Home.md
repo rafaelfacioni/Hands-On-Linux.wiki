@@ -19,7 +19,7 @@ Alunos: Rafael Scalabrin e Pedro Sena
 ```
 sudo modprobe cp210x
 ```
-**Passo 4** - Realizar o teste das entradas e saídas analógicas utilizando o código base. Nessa etapa, foi desenvolvido um código simples, apenas para testar as configurações das entradas e saídas analógicas do ESP. Aqui, foi encontrada um dificuldade onde as bibliotecas ativas no Arduino IDE do notebook do curso foram alteradas e a função "analogWrite()" não estava funcionando corretamente. Esse problema pode ser resolvido desinstalado as bibliotecas desnecessárias para o projeto ou reinstalando a IDE.
+**Passo 4** - Realizar o teste das entradas e saídas analógicas utilizando o código base. Nessa etapa, foi desenvolvido um código simples, apenas para testar as configurações das entradas e saídas analógicas do ESP. Aqui, foi encontrada um dificuldade onde as bibliotecas ativas no Arduino IDE do notebook do curso foram alteradas e a função "analogWrite()" não estava funcionando para a placa ESP32. Esse problema pode ser resolvido ao atualizar a a board ESP32 para a versão 3.0.4 através do "Boards Manager" da Arduino IDE.
 
 **Passo 5** - Encontrar o valor máximo para a leitura do LDR. Solucionado o problema das bibliotecas da Arduino IDE, foi possível implementar um código para captar o valor máximo para a entrada analógica referente ao LDR. Para essa montagem, o valor foi de 195. Vale ressaltar que a resolução da entrada analógica foi configurada para 8 bits.
 
