@@ -106,7 +106,12 @@ static int usb_write_serial(char *cmd, int param) {
 Alunos: Rafael Scalabrin e Antonio Fernandes
 
 **Análise do Código** - Antens de iniciar a tarefa, deve-se entender o funcionamento do código do exemplo "sysfs.c". Em específico, deve-se compreender a struct "kobj_attribute".  
-
+A estrutura kobj_attribute é utilizada para definir e expor os atributos dos objetos do driver do kernel do Linux através do sistema de arquivos. Isso permite a interacao com os dispositivos através de arquivos virtuais. Abaixo, estao listados os atributos e suas funcionalidades para "static struct kobj_attribute led_attribute = __ATTR(led, S_IRUGO | S_IWUSR, attr_show, attr_store);".  
+- led; //nome do atributo. Representa o nome do arquivo virtual  
+- S_IRUGO | S_IWUSR; //permissao de acesso ao arquivo do virtual do sysfs
+- attr_show; //funcao chamada quando o arquivo "led" for lido  
+- attr_store; //funcao chamada quando o arquivo "led" for escrito  
+Vale ressaltar que "__ATTR()" é a macro que inicializa a struct kobj_attribute.
 
 **Passo 1** - Alterar o attr_show para exibir o seu nome quando você ler o arquivo led, e "DevTITANS" para quando você ler o arquivo ldr.
 ![image](https://github.com/user-attachments/assets/30bc21c2-427c-49b9-9aa3-318a6de4f78c)
