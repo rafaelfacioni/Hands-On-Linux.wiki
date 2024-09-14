@@ -102,6 +102,9 @@ static int usb_write_serial(char *cmd, int param) {
 **Passo 2** - Concatenar o comando com o parêmetro. Para esse passo foi usada a função `strcat` para juntar o comando e o parametro no buffer.
 
 ### Atividade 2.3 - Sysfs no driver
+
+Alunos: Rafael Scalabrin e Antonio Fernandes
+
 **Passo 1** - Alterar o attr_show para exibir o seu nome quando você ler o arquivo led, e "DevTITANS" para quando você ler o arquivo ldr.
 ![image](https://github.com/user-attachments/assets/30bc21c2-427c-49b9-9aa3-318a6de4f78c)
 
