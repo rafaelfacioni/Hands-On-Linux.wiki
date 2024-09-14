@@ -111,6 +111,7 @@ A estrutura kobj_attribute é utilizada para definir e expor os atributos dos ob
 - S_IRUGO | S_IWUSR; //permissao de acesso ao arquivo do virtual do sysfs
 - attr_show; //funcao chamada quando o arquivo "led" for lido  
 - attr_store; //funcao chamada quando o arquivo "led" for escrito  
+
 Vale ressaltar que "__ATTR()" é a macro que inicializa a struct kobj_attribute.
 
 **Passo 1** - Alterar o attr_show para exibir o seu nome quando você ler o arquivo led, e "DevTITANS" para quando você ler o arquivo ldr.
