@@ -59,4 +59,43 @@ sudo insmod probe.ko
 ![image](https://github.com/user-attachments/assets/4a9c9ee5-7114-420a-ba2c-b43c30dbac42)
 
 
+### Atividade 2.2 - Fazer o driver escrever uma mensagem pela porta serial
+
+Aluno: Igor Carvalho
+
+Implementação realizada:
+
+```C
+static int usb_write_serial(char *cmd, int param) {
+    int ret, actual_size;    
+    char resp_expected[MAX_RECV_LINE];
+    char parameter[100];
+    
+    // use a variavel usb_out_buffer para armazernar o comando em formato de texto que o firmware reconheça
+    sprintf(parameter, " %d", param);
+    strcat(usb_out_buffer, cmd);
+    strcat(usb_out_buffer, parameter);
+
+    // Grave o valor de usb_out_buffer com printk
+    printk(KERN_INFO "SmartLamp: %s", usb_out_buffer);
+
+    // Envie o comando pela porta Serial
+    ret = usb_bulk_msg(smartlamp_device, usb_sndbulkpipe(smartlamp_device, usb_out), usb_out_buffer, strlen(usb_out_buffer), &actual_size, 1000*HZ);
+    if (ret) {
+        printk(KERN_ERR "SmartLamp: Erro de codigo %d ao enviar comando!\n", ret);
+        return -1;
+    }
+
+    // Use essa variavel para fazer a integração com a função usb_read_serial
+    // resp_expected deve conter a resposta esperada do comando enviado e deve ser comparada com a resposta recebida
+    sprintf(resp_expected, "RES %s", cmd);
+
+    return -1; 
+}
+```
+
+**Passo 1** - Tranformar o parâmetro para string. Para converter o parâmetro do comando para string foi criado um vetor de caracteres auxilar para armazenar o valor do parametro e usada a função `sprintf` para realizar a conversão.
+
+**Passo 2** - Concatenar o comando com o parêmetro. Para esse passo foi usada a função `strcat` para juntar o comando e o parametro no buffer.
+
 
