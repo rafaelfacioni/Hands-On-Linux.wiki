@@ -10,6 +10,9 @@ Alunos: Rafael Scalabrin e Pedro Sena
 
 ![Esquemático do Hands On Linux](https://github.com/rafaelfacioni/Hands-On-Linux/blob/RS-Esp32/imagens/Hands_On_Linux_Esquematico.jpg)
 
+GPIO 4 -> Analog Input   - Read LDR
+GPIO 5 -> Analog Output  - Write LED
+
 **Passo 2** - Montar o circuito na protoboard.
 
 ![Montagem do Circuito do Hands On Linux](https://github.com/rafaelfacioni/Hands-On-Linux/blob/RS-Esp32/imagens/Hands_On_Linux_Montagem_Do_Circuito.jpg)
@@ -98,4 +101,8 @@ static int usb_write_serial(char *cmd, int param) {
 
 **Passo 2** - Concatenar o comando com o parêmetro. Para esse passo foi usada a função `strcat` para juntar o comando e o parametro no buffer.
 
+### Atividade 2.3 - Sysfs no driver
+**Passo 1** - Alterar o attr_show para exibir o seu nome quando você ler o arquivo led, e "DevTITANS" para quando você ler o arquivo ldr.
+![image](https://github.com/user-attachments/assets/30bc21c2-427c-49b9-9aa3-318a6de4f78c)
 
+**Passo 2** - 
