@@ -105,6 +105,9 @@ static int usb_write_serial(char *cmd, int param) {
 
 Alunos: Rafael Scalabrin e Antonio Fernandes
 
+**Análise do Código** - Antens de iniciar a tarefa, deve-se entender o funcionamento do código do exemplo "sysfs.c". Em específico, deve-se compreender a struct "kobj_attribute".  
+
+
 **Passo 1** - Alterar o attr_show para exibir o seu nome quando você ler o arquivo led, e "DevTITANS" para quando você ler o arquivo ldr.
 ![image](https://github.com/user-attachments/assets/30bc21c2-427c-49b9-9aa3-318a6de4f78c)
 
