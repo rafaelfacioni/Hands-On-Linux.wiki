@@ -10,8 +10,8 @@ Alunos: Rafael Scalabrin e Pedro Sena
 
 ![Esquemático do Hands On Linux](https://github.com/rafaelfacioni/Hands-On-Linux/blob/RS-Esp32/imagens/Hands_On_Linux_Esquematico.jpg)
 
-GPIO 4 -> Analog Input   - Read LDR.
-GPIO 5 -> Analog Output  - Write LED.
+GPIO 4 -> Analog Input   - Read LDR  
+GPIO 5 -> Analog Output  - Write LED
 
 **Passo 2** - Montar o circuito na protoboard.
 
