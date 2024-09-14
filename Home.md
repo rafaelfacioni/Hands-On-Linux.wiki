@@ -28,6 +28,10 @@ sudo modprobe cp210x
 
 **Passo 6** - Elaborar o firmware do ESP de acordo com as especificações da tarefa. Nesse passo, foi implementado o código do ESP32 a partir do exemplo fornecido. Ao final dessa tarefa, o firmware do ESP estava apto a receber os comandos "SET_LED", "GET_LED" e "GET_LDR", além de fornecer as respostas adequadas, conforme as condições apresentadas nas especificações da tarefa.
 
+Na imagem abaixo temos o resultado dos comandos GET_LED, SET_LED e comandos inválidos
+![image](https://github.com/user-attachments/assets/afe3204e-8b24-484c-ac59-6c1622118d80)
+
+
 ### Atividade 2 - Compilar e rodar o driver mínimo no notebook
 
 Alunos: Igor Carvalho e Felipe Correa
