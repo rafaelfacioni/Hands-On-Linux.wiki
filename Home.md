@@ -108,4 +108,5 @@ Alunos: Rafael Scalabrin e Antonio Fernandes
 **Passo 1** - Alterar o attr_show para exibir o seu nome quando você ler o arquivo led, e "DevTITANS" para quando você ler o arquivo ldr.
 ![image](https://github.com/user-attachments/assets/30bc21c2-427c-49b9-9aa3-318a6de4f78c)
 
-**Passo 2** - 
+**Passo 2** - Alterar o arquivo attr_store para retornar erro caso tente escrever o arquivo ldr. No caso do arquivo led a função deve usar o printk para escrever, direto no buffer do kernel, o valor inserido.
+![image](https://github.com/user-attachments/assets/5c29ce7c-fe84-40ad-a931-58e5f336adc9)
