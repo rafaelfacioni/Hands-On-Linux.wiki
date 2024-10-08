@@ -8,7 +8,7 @@ Alunos: Rafael Scalabrin e Pedro Sena
 
 **Passo 1** - Elaborar o esquema elétrico das conexões dos componentes do projeto.
 
-![Esquemático do Hands On Linux](https://github.com/rafaelfacioni/Hands-On-Linux/blob/RS-Esp32/imagens/Hands_On_Linux_Esquematico.jpg)
+![Hands_On_Linux_Esquematico](https://github.com/user-attachments/assets/1392a1bf-fe0e-48ba-a6b0-02560a8e5dac)
 
 GPIO 4 -> Analog Input   - Read LDR  
 GPIO 5 -> Analog Output  - Write LED
