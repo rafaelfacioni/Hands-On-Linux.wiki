@@ -15,7 +15,7 @@ GPIO 5 -> Analog Output  - Write LED
 
 **Passo 2** - Montar o circuito na protoboard.
 
-![Montagem do Circuito do Hands On Linux](https://github.com/rafaelfacioni/Hands-On-Linux/blob/RS-Esp32/imagens/Hands_On_Linux_Montagem_Do_Circuito.jpg)
+![Hands_On_Linux_Montagem_Do_Circuito](https://github.com/user-attachments/assets/ee405006-722d-4124-ae12-0b97594963c5)
 
 **Passo 3** - Garantir que o drive padrão cp210x esteja em execução. Para isso, foi utilizado o comando abaixo:
 
