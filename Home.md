@@ -123,3 +123,32 @@ Vale ressaltar que "__ATTR()" é a macro que inicializa a struct kobj_attribute.
 
 **Passo 2** - Alterar o arquivo attr_store para retornar erro caso tente escrever o arquivo ldr. No caso do arquivo led a função deve usar o printk para escrever, direto no buffer do kernel, o valor inserido.
 ![image](https://github.com/user-attachments/assets/5c29ce7c-fe84-40ad-a931-58e5f336adc9)
+
+### Atividade 4.1 - Adicionar DHT no protótipo e firmware
+
+Alunos: Rafael Scalabrin, Antonio Fernandes e Pedro Sena
+
+**Passo 1** - Definir o pino do DHT22 e montar o prototipo.  
+Os pinos do LED e do LDR foram mantidos e o pino do DHT22 foi selecionado como sendo o GPIO15.  
+
+A figura a seguir demonstra o circuito utilizado para conectar o DHT22.  
+![image](https://github.com/user-attachments/assets/7fb6e2a3-1e89-432e-8e5e-91f240989690)
+
+A montagem do circuito pode ser observada na figura a seguir
+![Hands_On_IoT_Montagem_Do_Circuito](https://github.com/user-attachments/assets/0141cb10-fe17-435d-b765-219ffec7941f)
+
+**Passo 2** - Implementar o firmware para receber os comandos GET_TEMP e GET_HUM.  
+Nessa etapa, deve-se inicialmente instalar a biblioteca "DHT semsor library" by Adafruit, conforme indicado na figura abaixo.  
+![image](https://github.com/user-attachments/assets/02f69e48-512a-4722-abaf-5daba54c2928)
+
+Em seguida, deve-se alterar o firmware para implementar as funcoes de processamento dos comando GET_TEMP e GET_HUM.
+![image](https://github.com/user-attachments/assets/3d90a238-1f5e-4005-82f9-da0c5586423c)
+![image](https://github.com/user-attachments/assets/bb5fbfdf-61c8-4672-a3ea-fb9716e74c98)
+![image](https://github.com/user-attachments/assets/3c3cc81c-e33e-43a2-bf34-b7a282dcd79c)
+
+A figura abaixo exibe a interacao com o monitor serial.  
+![image](https://github.com/user-attachments/assets/4f7b615c-a34c-4a7f-96ac-022e966fc3db)
+
+
+
+
