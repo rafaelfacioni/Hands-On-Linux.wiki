@@ -141,7 +141,7 @@ A montagem do circuito pode ser observada na figura a seguir
 Nessa etapa, deve-se inicialmente instalar a biblioteca "DHT semsor library" by Adafruit, conforme indicado na figura abaixo.  
 ![image](https://github.com/user-attachments/assets/02f69e48-512a-4722-abaf-5daba54c2928)
 
-Em seguida, deve-se alterar o firmware para implementar as funcoes de processamento dos comando GET_TEMP e GET_HUM.
+Em seguida, deve-se alterar o firmware para implementar as funcoes de processamento dos comando GET_TEMP e GET_HUM.  
 ![image](https://github.com/user-attachments/assets/3d90a238-1f5e-4005-82f9-da0c5586423c)
 ![image](https://github.com/user-attachments/assets/bb5fbfdf-61c8-4672-a3ea-fb9716e74c98)
 ![image](https://github.com/user-attachments/assets/3c3cc81c-e33e-43a2-bf34-b7a282dcd79c)
