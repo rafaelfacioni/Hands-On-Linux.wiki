@@ -190,6 +190,14 @@ Vale ressaltar que "__ATTR()" é a macro que inicializa a struct kobj_attribute.
 **Passo 2** - Alterar o arquivo attr_store para retornar erro caso tente escrever o arquivo ldr. No caso do arquivo led a função deve usar o printk para escrever, direto no buffer do kernel, o valor inserido.
 ![image](https://github.com/user-attachments/assets/5c29ce7c-fe84-40ad-a931-58e5f336adc9)
 
+### Atividade 3.1.1 Integração - Criar função usb_send_cmd
+
+
+
+### Atividade 3.1.2 Integração - Criar função usb_send_cmd
+
+
+
 ### Atividade 4.1 - Adicionar DHT no protótipo e firmware
 
 Alunos: Rafael Scalabrin, Antonio Fernandes e Pedro Sena
