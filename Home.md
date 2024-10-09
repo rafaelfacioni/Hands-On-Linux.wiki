@@ -147,7 +147,7 @@ Em seguida, deve-se alterar o firmware para implementar as funcoes de processame
 ![image](https://github.com/user-attachments/assets/3c3cc81c-e33e-43a2-bf34-b7a282dcd79c)
 
 A figura abaixo exibe a interacao com o monitor serial.  
-![image](https://github.com/user-attachments/assets/4f7b615c-a34c-4a7f-96ac-022e966fc3db)
+![image](https://github.com/user-attachments/assets/bb75d73e-6a7a-4600-bc00-2227f8297eb5)
 
 
 
