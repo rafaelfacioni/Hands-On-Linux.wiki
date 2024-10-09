@@ -208,10 +208,6 @@ Nessa etapa, deve-se inicialmente instalar a biblioteca "DHT semsor library" by 
 ![image](https://github.com/user-attachments/assets/02f69e48-512a-4722-abaf-5daba54c2928)
 
 Em seguida, deve-se alterar o firmware para implementar as funcoes de processamento dos comando GET_TEMP e GET_HUM.  
-![image](https://github.com/user-attachments/assets/3d90a238-1f5e-4005-82f9-da0c5586423c)
-![image](https://github.com/user-attachments/assets/bb5fbfdf-61c8-4672-a3ea-fb9716e74c98)
-![image](https://github.com/user-attachments/assets/3c3cc81c-e33e-43a2-bf34-b7a282dcd79c)
-
 A figura abaixo exibe a interacao com o monitor serial.  
 ![image](https://github.com/user-attachments/assets/bb75d73e-6a7a-4600-bc00-2227f8297eb5)
 
