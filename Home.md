@@ -66,6 +66,72 @@ sudo insmod probe.ko
 ![image](https://github.com/user-attachments/assets/4a9c9ee5-7114-420a-ba2c-b43c30dbac42)
 
 
+### Atividade 2.1 - Fazer o driver ler uma mensagem pela porta serial
+
+Aluno: Felipe Vilhena
+
+Implementação realizada:
+```C
+static int usb_read_serial() {
+    int ret, actual_size;
+    int retries = 10;
+                        // Tenta algumas vezes receber uma resposta da USB. Depois desiste.
+    char buffer[100] = "";
+    int total_bytes = 0;
+    // Espera pela resposta correta do dispositivo (desiste depois de várias tentativas)
+    while (retries > 0) {
+        // Lê os dados da porta serial e armazena em usb_in_buffer
+            // usb_in_buffer - contem a resposta em string do dispositivo
+            // actual_size - contem o tamanho da resposta em bytes
+        ret = usb_bulk_msg(smartlamp_device, usb_rcvbulkpipe(smartlamp_device, usb_in), usb_in_buffer, min(usb_max_size, MAX_RECV_LINE), &actual_size, 1000);
+        if (ret) {
+            printk(KERN_ERR "SmartLamp: Erro ao ler dados da USB (tentativa %d). Codigo: %d\n", ret, retries--);
+            continue;
+        }
+        // append readed bytes to buffer
+        total_bytes+=actual_size; 
+        printk(KERN_INFO "SmartLamp: usb_bulk_msg readed %d bytes (tentativa %d) usb_in_buffer -> %s\n", actual_size, retries, usb_in_buffer);                
+        strcat(buffer, usb_in_buffer);
+
+        if(total_bytes > 0 && buffer[total_bytes - 1] == '\n'){
+            printk(KERN_INFO "SmartLamp: full line detected >%s<", buffer);
+
+            // try parse RES GET_LDR X
+            if(total_bytes >= 13){
+                char slice_cmd[100];
+                memset(slice_cmd, 0 , 100);
+                strncpy(slice_cmd, buffer, 11);
+                printk(KERN_INFO "SmartLamp: slice_cmd message %s", slice_cmd);
+                if(strcmp(slice_cmd, "RES GET_LDR") == 0){
+                    char slice_value[100];
+                    memset(slice_value, 0 , 100);
+                    strncpy(slice_value, buffer+12, total_bytes - 12 - 1);
+                    printk(KERN_INFO "SmartLamp: slice_value message >%s<", slice_value);
+                    int result = -1;
+                    int converr = kstrtoint(slice_value, 10, &result);
+                    //printk(KERN_INFO "SmartLamp: RESULT converted %d, err: %d", result, converr);
+                    if(converr){   
+                        printk(KERN_ERR "SmartLamp: Erro ao converter valor para inteiro. Codigo: %d\n", converr);
+                    }else{
+                        return result;
+                    }
+                }
+            }
+
+            //caso tenha recebido a mensagem 'RES_LDR X' via serial acesse o buffer 'usb_in_buffer' e retorne apenas o valor da resposta X
+            //retorne o valor de X em inteiro
+            return 0;
+        }
+
+    }
+
+    return -1; 
+}
+```
+Foi criado um buffer para armazenar os dados recebidos pela esp fora do loop principal das tentativas, sendo a condicao de parada ou as tentativas maximas ou uma linha completa, identificada pelo caractere de nova linha ao final do buffer, validando tambem a quantidade de bytes lidos para evitar problemas de estouro de buffer.
+
+Após a identificar uma linha completa, verifica-se se o inicio da linha corresponde ao comando de resposta de leitura do LDR("RES GET_LDR") e caso afirmativo, le e converte o final da linha lida, para extracao do valor e o retorna.
+
 ### Atividade 2.2 - Fazer o driver escrever uma mensagem pela porta serial
 
 Aluno: Igor Carvalho
